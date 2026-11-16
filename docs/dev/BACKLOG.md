@@ -18,7 +18,7 @@ The single list of open work, as of **v0.8.3 (2026-11-10)**.
 - **Unreleased changes** are listed under `## [Unreleased]` at the top of the CHANGELOG as
   they are committed; the release renames the heading. Commit as work lands; push only with
   a version bump.
-- **IDs are stable** and never reused. Next free: B27, R19, P07, C08, M10, F10, H10.
+- **IDs are stable** and never reused. Next free: B28, R19, P07, C08, M10, F10, H10.
 
 Sizes: **S** is an hour or less, **M** is about a session, **L** is several sessions.
 
@@ -127,6 +127,18 @@ that none of them lives in chat scrollback alone (collected 2026-11-09; keep cur
     print in `gtrsnipe-research score` reports and JSON; a rename would flow from the tuple.
   - [x] merged and released, defaults unchanged ✓ v0.8.3 (the sweep routing and the
     pure-weights items above stay open)
+- [ ] **B27** **String physics is steel-only** (scottvr, 2026-11-15), yet most of the classtab
+  corpus is for nylon-strung classical guitar. Material-free and still right: the vs-normal
+  tension ratio (slack/tight/hazard), which is (f/f0)^2 for any string. Steel-specific: the
+  plain-string stress and breaking pitch (density and strength), `impossible`, the tension
+  numbers in lb, the 0.83 wound factor, the restring catalog, and the defaults (10-46 set,
+  25.5"). Nylon needs: a material choice (flag or profile; nothing tells us a tab is classical),
+  650 mm scale, nylon/fluorocarbon trebles, wound basses on a multifilament nylon core, density
+  and wound factor fitted to published per-string tensions (as EXL110 was for steel), and a
+  sourced strength figure (none yet). Its limits likely come from the instrument (glued bridge,
+  light top, no truss rod) and from stretch, more than from snapping. (M)
+  Sources and fits (EJ45, Savarez 520R, Elixir 16152; nylon trebles ~1000 kg/m^3, basses need a
+  per-gauge table, phosphor bronze ~0.88): `NOTES-string-physics.md`.
 - [ ] **B23** **Triplets don't survive a conversion.** (1) The default pre-quantize pass snaps
   every onset to a 32nd-note grid (`--quantization-resolution 0.125`), so a triplet eighth at
   1/3 of a beat lands on 0.375, in every output; the grid choices include no triplet grid, and
