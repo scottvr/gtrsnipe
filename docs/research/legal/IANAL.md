@@ -1,23 +1,3 @@
-# IN THE UNITED STATES DISTRICT COURT
-## FOR THE DISTRICT OF 'MERICA (*Liberty!*)
-
-**SCOTTVR**, in his official capacity as  
-Practitioner Emeritus at The GUM Institute and  
-Researcher-in-Residence for PaperclipMaximizer.ai,  
-together with musicians, mathematicians, logicians,  
-proponents of Free Speech, *et cetera, ad nauseam,*
-
-*Plaintiffs,*
-
-v.
-
-**SOME JUDGE WITH AN INCORRECT OPINION**,  
-HARRY FOX AGENCY, and the countable set of DOES {1 ...} *aka* &quot; $\aleph _{0}$ &quot;,
-
-*Defendants.*
-
----
-
 # PLAINTIFF'S MEMORANDUM OF LAW IN SUPPORT OF SUMMARY JUDGMENT
 
 ## I. ANAL
