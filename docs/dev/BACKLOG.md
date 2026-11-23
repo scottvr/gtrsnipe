@@ -18,7 +18,7 @@ The single list of open work, as of **v0.8.3 (2026-11-10)**.
 - **Unreleased changes** are listed under `## [Unreleased]` at the top of the CHANGELOG as
   they are committed; the release renames the heading. Commit as work lands; push only with
   a version bump.
-- **IDs are stable** and never reused. Next free: B28, R19, P07, C08, M10, F10, H10.
+- **IDs are stable** and never reused. Next free: B28, R19, P07, C08, M11, F10, H10.
 
 Sizes: **S** is an hour or less, **M** is about a session, **L** is several sessions.
 
@@ -118,7 +118,7 @@ that none of them lives in chat scrollback alone (collected 2026-11-09; keep cur
   - [x] single-mapping cost recovered (emission cache); sweep-side gain is 2–3× per vector
     because the DP loops, not the scoring, now dominate; a vectorised DP would be the next step
   - [ ] make `prefer_open`, `let_ring` on/off, `diagonal_span` pure weights where exact (the
-    let-ring gate on the t-2 read is the obstacle; see §2.2)
+    let-ring gate on the t-2 read is the obstacle; see §2.2; for let-ring, superseded by M10)
   - [x] **the ten feature names** (`GuitarMapper.FEATURE_NAMES` in `gtrsnipe/guitar/mapper.py`:
     span, span_break, in_sweet_spot, over_sweet_spot, barre; move, string_switch,
     diagonal_break, ringing, fretted_open) kept as they are (scottvr, 2026-11-09: internal
@@ -265,6 +265,42 @@ M03 and M06.
   (S; scottvr 2026-11-09, done 2026-11-09)
   - [ ] a `--bars` slice on the converter itself (render or play only those bars), on the
     same numbering
+- [ ] **M10** **A ringing note keeps its string busy** (scottvr, 2026-11-22): let-ring
+  becomes a duration, not a bonus. A string sounds one pitch at a time, so a held note makes
+  its *string* busy (not only its grid position) from its onset until it ends. A later note
+  may not take a busy string, just as the mapper already refuses two notes of one chord on
+  one string. That rule is this one with equal onsets; M10 extends it from "starts together"
+  to "sounds together". Striking the same string and fret again ends the old note and starts
+  the new one, at no cost. (M–L; scottvr)
+  - **Why**: today's `let_ring_bonus` (the `ringing` feature: strings of the previous
+    fingering left free) is a weight put on the scale to beat a fingering score. It rewards
+    free strings whether or not anything on them should still sound, so its value has no
+    meaning of its own. The busy-string rule replaces it with a stated fact: how long the note
+    lasts.
+  - **Where the duration comes from**: from the input when the input has it. MIDI, ABC,
+    VexTab and the `==` tabs already fill `MusicalEvent.duration`; the mapper just doesn't
+    read it. Otherwise from a tunable **hold** for input without durations (tabs in the wild):
+    until the next onset (today's behavior), to the end of the bar (a pedal note, e.g.
+    Pachelbel's Canon), or N beats. With real durations the rule fingers correctly without
+    an override; without them, the hold *is* the override, with a meaning a player can state.
+    Worked case: isolated #1 in `runs/dettato-trial-2026-11-20/earcheck/TABS.md`. The player
+    holds B3 past the E4 at 0.48 and plays it at D.9. gtrsnipe plays it at G.4 and cuts it at
+    0.45, even though the player's durations were in its input.
+  - **The hold can't be "until its own string is struck again"** when refingering. That is
+    `--sustain string`'s rule for a tab kept as written, but the strings are what the mapper
+    is choosing, so the rule would be circular there. The hold has to be stated without
+    strings.
+  - **When every candidate string is busy** (a held note leaves no free string for the next
+    one): the rule is absolute whenever some legal fingering exists. Otherwise cut the held
+    note that loses the least sound, and report the cut.
+  - **Search cost**: which strings are busy reaches back past t−2 (a whole-bar pedal), so the
+    Viterbi state must carry "string s busy until T". That breaks the first-order collapse
+    the LANDMINE GUARD in `mapper.py` protects. Size the state growth before building it.
+  - **What goes**: the `ringing` feature and `let_ring_bonus` are retired, not reweighted.
+    This supersedes B26's "make `let_ring` a pure weight" item. Check what else the bonus
+    does: its config comment says it also breaks up repeated fretting at one position, which
+    the new rule makes free. M08's held-note mark (`=` in classtab) is one source of real
+    durations for tabs. A default change lands with the other default changes in 0.9.0.
 
 ### Formats and analysis
 
