@@ -1,3 +1,5 @@
+Required Notice: Copyright (c) 2024-2026 Scott VanRavenswaay (ScottVR), https://github.com/scottvr/gtrsnipe
+
 # PolyForm Noncommercial License 1.0.0
 
 <https://polyformproject.org/licenses/noncommercial/1.0.0>
