@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,7 +9,9 @@ description = "A command-line tool to translate between MIDI and various text no
 authors = [
   { name="ScottVR", email="scottvr@gmail.com" },
 ]
-readme = "README.md" 
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE.md", "LICENSE-COMMERCIAL.md"]
 requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",

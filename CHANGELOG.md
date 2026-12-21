@@ -17,6 +17,10 @@ the last release.
 
 ## [Unreleased]
 
+- License: a `Required Notice:` copyright line at the top of `LICENSE.md` (PolyForm asks
+  redistributors to keep such lines); `pyproject.toml` declares `license =
+  "PolyForm-Noncommercial-1.0.0"` and both license files (setuptools 77 or later to build).
+
 ## [0.8.3] — 2026-11-10
 
 The scorer rebuilt as a feature vector and a weight vector (B26), bit-identical to v0.8.2,
